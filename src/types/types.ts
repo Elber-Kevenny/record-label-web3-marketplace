@@ -1,19 +1,23 @@
-export interface TransactionHash {
-   price: number;
-    songTitle: string;
-    sender: string;
-    transactionType: string;
+export interface TransactionHashType {
+  id?: string;
+  price: number;
+  songTitle?: string;
+  expiration?: number;
+  recipient?: string;
+  sender: string;
+  transactionType: string;
 }
-
 
 export interface MarketplaceNodeType {
   url: string;
   peers: string[];
   blockchain: BlockChainType;
   balance: number;
-  songs: Record<string, string>;
+  songs: Record<string, any>;
   broadcastSelf: () => void;
-  processTransaction: (transactionHash: TransactionHash) => Promise<string>
+  processTransaction: (transactionHash: TransactionHashType) => Promise<string>;
+  registerNode: (newNodeUrl: string) => Promise<void>;
+  availableSongs: () => any[];
 }
 
 export interface BlockType {
@@ -29,6 +33,7 @@ export interface BlockChainType {
   difficult: number;
   pendingTransactions: string[];
   miningReward: number;
+  mineBlock: () => Promise<void>;
 }
 
 export interface TransactionInput {

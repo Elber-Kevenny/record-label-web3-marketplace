@@ -4,8 +4,6 @@ import { initializeNode } from "./controllers/nodeController.js";
 
 const fastify = Fastify();
 
-
-
 fastify.register(userRoutes, { prefix: "/api" });
 
 export let [PORT] = process.argv.slice(2);
@@ -21,5 +19,4 @@ try {
   process.exit(1);
 }
 
-initializeNode()
-
+initializeNode();

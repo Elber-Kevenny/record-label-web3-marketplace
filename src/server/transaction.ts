@@ -8,7 +8,7 @@ export class Transaction {
   price: number;
   type: string;
   songTitle?: string;
-  timestamp: number;
+  expiration: number;
 
   constructor(data: TransactionInput = {}) {
     this.id = data.id || crypto.randomUUID();
@@ -17,6 +17,14 @@ export class Transaction {
     this.price = data.price ?? 0;
     this.type = data.type || data.transactionType || "";
     this.songTitle = data.songTitle;
-    this.timestamp = data.timestamp || Date.now();
+    this.expiration = data.expiration;
+  }
+
+  isExpired() {
+    if (this.expiration < Date.now()) {
+      return true;
+    } else {
+      return false;
+    }
   }
 }
